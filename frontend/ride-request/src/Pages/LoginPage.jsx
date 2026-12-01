@@ -1,3 +1,5 @@
+import LoginForm from "../components/LoginForm"
+
 export default function LoginPage() {
 
   function login() {
@@ -11,6 +13,7 @@ export default function LoginPage() {
   return (
     <>
       <h1>Welcome to RideRequest</h1>
+      <LoginForm/>
 
     </>
   )
