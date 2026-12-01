@@ -1,6 +1,6 @@
 import './App.css'
-import Home from './Pages/Home'
-import Login from './Pages/Login'
+import Home from './Pages/HomePage'
+import Login from './Pages/LoginPage'
 
 function App() {
   return (
