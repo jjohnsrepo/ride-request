@@ -1,1 +1,8 @@
-/* start coding here */
+.navbar {
+    display: flex;
+    height: 10vh;
+
+}
+.navbar_list {
+
+}
