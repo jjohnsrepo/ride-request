@@ -1,10 +1,16 @@
 import { useState } from "react"
 
-export default function LoginForm() {
+export default function LoginForm({ onLogin, onCreateAccount }) {
   const [isSignup, setIsSignup] = useState(false)
 
   function handleSubmit(event) {
     event.preventDefault()
+
+    if (isSignup) {
+      onCreateAccount()
+    } else {
+      onLogin()
+    }
   }
 
   return (
