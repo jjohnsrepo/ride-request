@@ -1,15 +1,18 @@
 import { useState } from "react"
 
-export default function LoginForm({ onLogin, onCreateAccount }) {
+export default function LoginForm({ onLogin, onCreateAccount, isSubmitting }) {
   const [isSignup, setIsSignup] = useState(false)
+  const [username, setUsername] = useState("")
+  const [email, setEmail] = useState("")
+  const [password, setPassword] = useState("")
 
   function handleSubmit(event) {
     event.preventDefault()
 
     if (isSignup) {
-      onCreateAccount()
+      onCreateAccount(username.trim(), email.trim(), password)
     } else {
-      onLogin()
+      onLogin(username.trim(), password)
     }
   }
 
@@ -17,24 +20,42 @@ export default function LoginForm({ onLogin, onCreateAccount }) {
     <form onSubmit={handleSubmit}>
       <h2>{isSignup ? "Sign Up" : "Login"}</h2>
 
-      <div>
-        <label htmlFor="email">Email</label>
-        <input id="email" name="email" type="email" />
-      </div>
+      <label>
+        Username
+        <input
+          type="text"
+          value={username}
+          onChange={(event) => setUsername(event.target.value)}
+        />
+      </label>
 
-      <div>
-        <label htmlFor="password">Password</label>
-        <input id="password" name="password" type="password" />
-      </div>
+      {isSignup && (
+        <label>
+          Email
+          <input
+            type="email"
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+          />
+        </label>
+      )}
 
-      <button type="submit">{isSignup ? "Sign Up" : "Login"}</button>
+      <label>
+        Password
+        <input
+          type="password"
+          value={password}
+          onChange={(event) => setPassword(event.target.value)}
+        />
+      </label>
 
-      <p>
-        {isSignup ? "Already have an account?" : "Don't have an account?"}{" "}
-        <button type="button" onClick={() => setIsSignup(!isSignup)}>
-          {isSignup ? "Sign in" : "Sign up"}
-        </button>
-      </p>
+      <button type="submit" disabled={isSubmitting}>
+        {isSignup ? "Sign Up" : "Login"}
+      </button>
+
+      <button type="button" onClick={() => setIsSignup(!isSignup)}>
+        {isSignup ? "Already have an account? Sign in" : "Don't have an account? Sign up"}
+      </button>
     </form>
   )
 }

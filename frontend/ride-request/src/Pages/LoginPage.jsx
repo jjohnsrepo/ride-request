@@ -1,20 +1,73 @@
+import { useState } from "react"
 import LoginForm from "../components/LoginForm"
 
 export default function LoginPage({ onLogin }) {
+  const [error, setError] = useState("")
+  const [isSubmitting, setIsSubmitting] = useState(false)
 
-  function login() {
-    // TODO: call the login API here, then call onLogin()
-    onLogin()
+  async function login(username, password) {
+    setError("")
+    setIsSubmitting(true)
+
+    try {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username, password }),
+        credentials: "include",
+      })
+
+      const data = await response.json().catch(() => ({}))
+
+      if (!response.ok) {
+        setError(data.error ?? "Login failed")
+        return
+      }
+
+      onLogin()
+    } catch {
+      setError("Could not reach the server")
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
-  function createAccount() {
-    //Function to creatAccount
+  async function createAccount(username, email, password) {
+    setError("")
+    setIsSubmitting(true)
+
+    try {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/register`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username, email, password }),
+        credentials: "include",
+      })
+
+      const data = await response.json().catch(() => ({}))
+
+      if (!response.ok) {
+        setError(data.error ?? "Could not create account")
+        return
+      }
+
+      await login(username, password)
+    } catch {
+      setError("Could not reach the server")
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   return (
     <>
       <h1>Welcome to RideRequest</h1>
-      <LoginForm onLogin={login} onCreateAccount={createAccount} />
+      <LoginForm
+        onLogin={login}
+        onCreateAccount={createAccount}
+        isSubmitting={isSubmitting}
+      />
+      {error && <p>{error}</p>}
 
     </>
   )
