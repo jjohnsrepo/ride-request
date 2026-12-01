@@ -1,4 +1,8 @@
-.whole_bar {
+.navbar {
     display: flex;
-    height:
+    height: 10vh;
+
+}
+.navbar_list {
+
 }
