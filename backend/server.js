@@ -54,9 +54,39 @@ app.get("/api/posts", async (req, res) => {
   res.json(await Post.findAll());
 });
 
-app.get("/api/posts/:id", async (req, res) => {
+app.get("/api/posts/:id/comments", async (req, res) => {
 
 })
+
+//Creating Posts and Comments
+app.post("/api/posts/create", requireAuth, async (req, res) => {
+  const { start_location, end_location, body } = req.body ?? {};
+  if ([start_location, end_location, body].some((value) => typeof value !== "string" || value.trim() === "")) {
+    return res.status(400).json({ error: "Start location, end location, and body are required" });
+  }
+
+  const post = await Post.create({
+    start_location,
+    end_location,
+    body,
+    userId: req.user.id
+  });
+  res.status(201).json(post);
+});
+
+app.post("/api/posts/:id/comments", requireAuth, async (req, res) => {
+  const { body } = req.body ?? {};
+  if (typeof body !== "string" || body.trim() === "") {
+    return res.status(400).json({ error: "Comment body is required" });
+  }
+
+  const comment = await Comment.create({
+    body,
+    postId: req.params.id,
+    userId: req.user.id
+  });
+  res.status(201).json(comment);
+});
 
 // Health Checks
 app.get("/api/me", requireAuth, (req, res) => {
