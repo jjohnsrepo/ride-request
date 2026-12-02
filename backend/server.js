@@ -63,7 +63,7 @@ app.get("/api/posts", async (req, res) => {
 
 app.get("/api/posts/:id/comments", async (req, res) => {
 
-})
+});
 
 //Creating Posts and Comments
 app.post("/api/posts/create", requireAuth, async (req, res) => {
@@ -93,6 +93,34 @@ app.post("/api/posts/:id/comments", requireAuth, async (req, res) => {
     userId: req.user.id
   });
   res.status(201).json(comment);
+});
+
+//Deleting Posts and Comments
+app.delete("/api/posts/:id", requireAuth, async (req, res) => {
+  const post = await Post.findByPk(req.params.id);
+  if (!post) {
+    return res.status(404).json({ error: "Post not found" });
+  }
+  if (post.userId !== req.user.id) {
+    return res.status(403).json({ error: "Not authorized to delete this post" });
+  }
+  await post.destroy();
+  res.status(204).end();
+});
+
+app.delete("/api/posts/:postId/comments/:commentId", requireAuth, async (req, res) => {
+  const comment = await Comment.findByPk(req.params.commentId);
+  if (!comment) {
+    return res.status(404).json({ error: "Comment not found" });
+  }
+  if (String(comment.postId) !== req.params.postId) {
+    return res.status(404).json({ error: "Comment not found with this post" });
+  }
+  if (comment.userId !== req.user.id) {
+    return res.status(403).json({ error: "Not authorized to delete this comment" });
+  }
+  await comment.destroy();
+  res.status(204).end();
 });
 
 // Health Checks
