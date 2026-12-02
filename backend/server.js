@@ -17,30 +17,37 @@ app.use(cookieParser());
 
 // Login page routes
 app.post("/api/register", async (req, res) => {
-  const { username, password } = req.body ?? {};
-  if (typeof username !== "string" || username.trim() === "" || typeof password !== "string" || password.length < 8) {
-    return res.status(400).json({ error: "Username and 8+ character password required" });
+  const { username, email, password } = req.body ?? {};
+  if (
+      typeof username !== "string" || username.trim() === "" ||
+      typeof email !== "string" || email.trim() === "" ||
+      typeof password !== "string" || password.length < 8)
+  {
+    return res.status(400).json({ error: "Username, email, and 8+ character password required" });
   }
   if (await User.findOne({ where: { username } })) {
     return res.status(409).json({ error: "That username is taken" });
   }
+  if (await User.findOne({ where: { email } })) {
+    return res.status(409).json({ error: "That email is taken" });
+  }
   const passwordHash = await bcrypt.hash(password, 10);
-  const user = await User.create({ username, passwordHash });
-  res.status(201).json({ id: user.id, username: user.username });
+  const user = await User.create({ username, email, passwordHash });
+  res.status(201).json({ id: user.id, username: user.username, email: user.email});
 });
 
 app.post("/api/login", async (req, res) => {
-  const { username, password } = req.body ?? {};
-  if (typeof username !== "string" || typeof password !== "string") {
-    return res.status(400).json({ error: "Username and password required" });
+  const { email, password } = req.body ?? {};
+  if (typeof typeof email !== "string" || typeof password !== "string") {
+    return res.status(400).json({ error: "Email and password required" });
   }
-  const user = await User.findOne({ where: { username } });
+  const user = await User.findOne({ where: { email } });
   if (!user || !(await bcrypt.compare(password, user.passwordHash))) {
-    return res.status(401).json({ error: "Wrong username or password" });
+    return res.status(401).json({ error: "Wrong email or password" });
   }
-  const token = jwt.sign({ id: user.id, username: user.username }, process.env.JWT_SECRET, { expiresIn: "1h" });
+  const token = jwt.sign({ id: user.id, email: user.email }, process.env.JWT_SECRET, { expiresIn: "1h" });
   res.cookie("token", token, { httpOnly: true, sameSite: "lax", maxAge: 60 * 60 * 1000 });
-  res.json({ id: user.id, username: user.username });
+  res.json({ id: user.id, username: user.username, email: user.email });
 
 });
 
