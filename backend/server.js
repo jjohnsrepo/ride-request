@@ -25,27 +25,36 @@ app.post("/api/register", async (req, res) => {
   {
     return res.status(400).json({ error: "Username, email, and 8+ character password required" });
   }
-  if (await User.findOne({ where: { username } })) {
+  const cleanUsername = username.trim();
+  const cleanEmail = email.trim().toLowerCase();
+  if (await User.findOne({ where: { username: cleanUsername } })) {
     return res.status(409).json({ error: "That username is taken" });
   }
-  if (await User.findOne({ where: { email } })) {
+  if (await User.findOne({ where: { email: cleanEmail } })) {
     return res.status(409).json({ error: "That email is taken" });
   }
   const passwordHash = await bcrypt.hash(password, 10);
-  const user = await User.create({ username, email, passwordHash });
+  const user = await User.create({ username: cleanUsername, email: cleanEmail, passwordHash });
   res.status(201).json({ id: user.id, username: user.username, email: user.email});
 });
 
 app.post("/api/login", async (req, res) => {
   const { email, password } = req.body ?? {};
-  if (typeof typeof email !== "string" || typeof password !== "string") {
+  if (
+    typeof email !== "string" || email.trim() === "" ||
+    typeof password !== "string"
+  ) {
     return res.status(400).json({ error: "Email and password required" });
   }
-  const user = await User.findOne({ where: { email } });
+  const user = await User.findOne({ where: { email: email.trim().toLowerCase() } });
   if (!user || !(await bcrypt.compare(password, user.passwordHash))) {
     return res.status(401).json({ error: "Wrong email or password" });
   }
-  const token = jwt.sign({ id: user.id, email: user.email }, process.env.JWT_SECRET, { expiresIn: "1h" });
+  const token = jwt.sign(
+    { id: user.id, username: user.username, email: user.email },
+    process.env.JWT_SECRET,
+    { expiresIn: "1h" },
+  );
   res.cookie("token", token, { httpOnly: true, sameSite: "lax", maxAge: 60 * 60 * 1000 });
   res.json({ id: user.id, username: user.username, email: user.email });
 

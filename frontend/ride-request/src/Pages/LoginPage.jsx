@@ -5,7 +5,7 @@ export default function LoginPage({ onLogin }) {
   const [error, setError] = useState("")
   const [isSubmitting, setIsSubmitting] = useState(false)
 
-  async function login(username, password) {
+  async function login(email, password) {
     setError("")
     setIsSubmitting(true)
 
@@ -13,7 +13,7 @@ export default function LoginPage({ onLogin }) {
       const response = await fetch(`${import.meta.env.VITE_API_URL}/api/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ username, password }),
+        body: JSON.stringify({ email, password }),
         credentials: "include",
       })
 
@@ -51,7 +51,7 @@ export default function LoginPage({ onLogin }) {
         return
       }
 
-      await login(username, password)
+      await login(email, password)
     } catch {
       setError("Could not reach the server")
     } finally {
