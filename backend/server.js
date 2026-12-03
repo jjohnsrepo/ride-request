@@ -18,7 +18,10 @@ app.use(cors({
 app.use(express.json());
 app.use(cookieParser());
 
-// Login page routes
+app.get("/", (req, res) => {
+  return res.status(200).json({message: "success"})
+} )
+
 app.post("/api/register", async (req, res) => {
   const { username, email, password } = req.body ?? {};
   if (
@@ -170,5 +173,4 @@ app.listen(3000, (err) => {
     console.log("Could not start:", err.message);
     return;
   }
-  console.log("Library API running at http://-ahhh_almost_almost-/api/posts");
 });
