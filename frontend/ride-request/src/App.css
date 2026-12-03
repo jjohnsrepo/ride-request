@@ -47,11 +47,67 @@
     height: 60px;
     border-radius: 50%;
     overflow: hidden;
-    background-color: greenyellow;
 }
 
 .navbar-avatar img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+}
+
+/*css for the logout page*/
+.logout-page {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background-color: gray;
+    font-family: Arial, sans-serif;
+}
+
+.logout-box {
+    width: 100%;
+    max-width: 750px;
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: white;
+    box-shadow: 0 10px 30px black;
+}
+
+.logout-message {
+    padding: 70px 30px;
+    text-align: center;
+
+}
+
+.logout-message h1 {
+    margin: 0;
+    color: black;
+    font-size: 30px;
+    font-weight: normal;
+}
+
+.logout-login-div {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    background-color: whitesmoke;
+}
+
+.login-button {
+    padding: 10px 20px;
+    border-radius: 10px;
+    background-color: steelblue;
+    color: white;
+    font-size: 20px;
+    text-decoration: none;
+}
+
+.login-button:hover {
+    background-color: royalblue;
 }

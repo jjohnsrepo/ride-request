@@ -1,4 +1,6 @@
 import { useState } from "react"
+import Navbar from "./Navbar.jsx";
+import Logout from "../Pages/Logoutpage.jsx";
 
 export default function LoginForm({ onLogin, onCreateAccount, isSubmitting }) {
   const [isSignup, setIsSignup] = useState(false)
@@ -17,6 +19,7 @@ export default function LoginForm({ onLogin, onCreateAccount, isSubmitting }) {
   }
 
   return (
+      <>
     <form onSubmit={handleSubmit}>
       <h2>{isSignup ? "Sign Up" : "Login"}</h2>
 
@@ -57,5 +60,7 @@ export default function LoginForm({ onLogin, onCreateAccount, isSubmitting }) {
         {isSignup ? "Already have an account? Sign in" : "Don't have an account? Sign up"}
       </button>
     </form>
+
+      </>
   )
 }
