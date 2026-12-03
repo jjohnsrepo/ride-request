@@ -11,7 +11,10 @@ const app = express();
 
 await sequelize.sync();
 
-app.use(cors({ origin: "", credentials: true }));
+app.use(cors({
+  origin: process.env.FRONTEND_ORIGIN ?? "http://localhost:5173",
+  credentials: true,
+}));
 app.use(express.json());
 app.use(cookieParser());
 
