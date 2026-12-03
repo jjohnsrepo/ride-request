@@ -74,6 +74,31 @@ app.get("/api/posts/:id/comments", async (req, res) => {
 
 });
 
+//Updating Status of Posts
+app.put("/api/posts/:id/status", requireAuth, async (req, res) => {
+  const postId = Number(req.params.id);
+  if (!Number.isInteger(postId) || postId < 1) {
+    return res.status(400).json({ error: "Invalid post ID" });
+  }
+
+  const { status } = req.body ?? {};
+  if (typeof status !== "boolean") {
+    return res.status(400).json({ error: "Status must be true or false" });
+  }
+
+  const post = await Post.findByPk(postId);
+  if (!post) {
+    return res.status(404).json({ error: "Post not found" });
+  }
+  if (post.userId !== req.user.id) {
+    return res.status(403).json({ error: "Not authorized to update the status of this post" });
+  }
+
+  post.status = status;
+  await post.save();
+  res.json(post);
+});
+
 //Creating Posts and Comments
 app.post("/api/posts/create", requireAuth, async (req, res) => {
   const { start_location, end_location, body } = req.body ?? {};
