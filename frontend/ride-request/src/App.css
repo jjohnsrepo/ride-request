@@ -1,9 +1,57 @@
 .navbar {
     display: flex;
-    flex-direction: row;
-    height: 10vh;
-
+    justify-content: space-between;
+    align-items: center;
+    padding: 70px 100px;
+    background-color: whitesmoke;
+    font-family: Arial, sans-serif;
 }
-.navbar_list {
 
+.navbar-logo img {
+    width: 60px;
+    height: 60px;
+}
+
+.navbar-links {
+    display: flex;
+    gap: 40px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.navbar-links a {
+    color: dimgray;
+    font-size: 20px;
+    text-decoration: none;
+}
+
+.navbar-links a:hover {
+    color: black;
+}
+
+.navbar-user {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.navbar-username {
+    color: black;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.navbar-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    overflow: hidden;
+    background-color: greenyellow;
+}
+
+.navbar-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }

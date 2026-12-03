@@ -1,23 +1,33 @@
 import '../App.css';
+import avatar from './noUserImage.jpg';
+import logo from './rideShareAppLogo.png';
+
 const navLinks = [
     { label: "Home", href: "/" },
     { label: "Logout", href: "/logout" },
 ];
 
-export default function Navbar() {
-  return (
-    <>
-    <nav className="navbar">
-      <ul className="navbar-list">
-        {navLinks.map((link) => (
-          <li key={link.href}>
-            <a href={link.href}>{link.label}</a>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  );
+export default function Navbar({ username = "Username", logoSrc = logo, avatarUrl = avatar }) {
+    return (
+        <nav className="navbar">
+            <a href="/" className="navbar-logo">
+                <img src={logoSrc} alt="Logo"/>
+            </a>
 
-    </>
-  )
+            <ul className="navbar-links">
+                {navLinks.map((link) => (
+                    <li key={link.label}>
+                        <a href={link.href}>{link.label}</a>
+                    </li>
+                ))}
+            </ul>
+
+            <div className="navbar-user">
+                <span className="navbar-username">{username}</span>
+                <span className="navbar-avatar">
+          <img src={avatarUrl} alt=""/>
+        </span>
+            </div>
+        </nav>
+    );
 }
