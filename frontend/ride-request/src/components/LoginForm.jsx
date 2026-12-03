@@ -12,7 +12,7 @@ export default function LoginForm({ onLogin, onCreateAccount, isSubmitting }) {
     if (isSignup) {
       onCreateAccount(username.trim(), email.trim(), password)
     } else {
-      onLogin(username.trim(), password)
+      onLogin(email.trim(), password)
     }
   }
 
@@ -20,25 +20,25 @@ export default function LoginForm({ onLogin, onCreateAccount, isSubmitting }) {
     <form onSubmit={handleSubmit}>
       <h2>{isSignup ? "Sign Up" : "Login"}</h2>
 
-      <label>
-        Username
-        <input
-          type="text"
-          value={username}
-          onChange={(event) => setUsername(event.target.value)}
-        />
-      </label>
-
       {isSignup && (
         <label>
-          Email
+          Username
           <input
-            type="email"
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
+            type="text"
+            value={username}
+            onChange={(event) => setUsername(event.target.value)}
           />
         </label>
       )}
+
+      <label>
+        Email
+        <input
+          type="email"
+          value={email}
+          onChange={(event) => setEmail(event.target.value)}
+        />
+      </label>
 
       <label>
         Password
