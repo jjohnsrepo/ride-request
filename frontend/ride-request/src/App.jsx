@@ -15,13 +15,21 @@ function App() {
       .catch(() => setUser(null))
   }, [])
 
+  async function logout() {
+    await fetch(`${import.meta.env.VITE_API_URL}/api/logout`, {
+      method: 'POST',
+      credentials: 'include',
+    })
+    setUser(null)
+  }
+
   if (user === undefined) {
     return <p>Loading...</p>
   }
 
   return (
     <>
-      {user ? <Home /> : <Login onLogin={setUser} />}
+      {user ? <Home user={user} onLogout={logout} /> : <Login onLogin={setUser} />}
     </>
   )
 }

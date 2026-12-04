@@ -4,10 +4,9 @@ import logo from './rideShareAppLogo.png';
 
 const navLinks = [
     { label: "Home", href: "/" },
-    { label: "Logout", href: "/logout" },
 ];
 
-export default function Navbar({ username = "Username", logoSrc = logo, avatarUrl = avatar }) {
+export default function Navbar({ username = "Username", logoSrc = logo, avatarUrl = avatar, onLogout }) {
     return (
         <nav className="navbar">
             <a href="/" className="navbar-logo">
@@ -20,6 +19,11 @@ export default function Navbar({ username = "Username", logoSrc = logo, avatarUr
                         <a href={link.href}>{link.label}</a>
                     </li>
                 ))}
+                <li>
+                    <button type="button" onClick={onLogout}>
+                        Logout
+                    </button>
+                </li>
             </ul>
 
             <div className="navbar-user">
