@@ -73,7 +73,12 @@ app.post("/api/logout", async (req, res) => {
 
 //Loading Posts
 app.get("/api/posts", async (req, res) => {
-  res.json(await Post.findAll());
+  res.json(
+    await Post.findAll({
+      include: [{ model: User, as: "user", attributes: ["id", "username"] }],
+      order: [["createdAt", "DESC"]],
+    }),
+  );
 });
 
 app.get("/api/posts/:id/comments", async (req, res) => {

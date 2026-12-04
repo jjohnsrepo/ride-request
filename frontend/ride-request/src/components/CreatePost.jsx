@@ -1,13 +1,13 @@
 import { useState } from 'react';
 
-export default function CreatePost() {
+export default function CreatePost({ onCreated }) {
     const [startLocation, setStartLocation] = useState('');
     const [endLocation, setEndLocation] = useState('');
     const [body, setBody] = useState('');
     const [error, setError] = useState('');
     const [submitting, setSubmitting] = useState(false);
 
-    const handlesubmit = async (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
         setSubmitting(true);
         const trimmedStart = startLocation.trim();
@@ -21,7 +21,7 @@ export default function CreatePost() {
         }
 
         try {
-            const res = await fetch('/api/posts/create', {
+            const res = await fetch(`${import.meta.env.VITE_API_URL}/api/posts/create`, {
                 method: 'POST',
                 credentials: 'include',
                 headers: {
@@ -45,6 +45,7 @@ export default function CreatePost() {
             setBody('');
             setError('');
             setSubmitting(false);
+            onCreated?.();
         } catch {
             setError('Network error: Could not create post');
             setSubmitting(false);
@@ -54,7 +55,7 @@ export default function CreatePost() {
 
     return (
         <>
-            <form onSubmit={handlesubmit}>
+            <form onSubmit={handleSubmit}>
                 <input 
                 type="text" 
                 placeholder="Start Location" 
