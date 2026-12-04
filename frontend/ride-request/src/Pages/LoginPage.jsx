@@ -24,7 +24,7 @@ export default function LoginPage({ onLogin }) {
         return
       }
 
-      onLogin()
+      onLogin(data)
     } catch {
       setError("Could not reach the server")
     } finally {
