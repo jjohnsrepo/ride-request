@@ -117,8 +117,36 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
+}
+
+.feed-header {
     max-width: 700px;
     margin: 20px auto;
+}
+
+.create-post-actions {
+    display: flex;
+    gap: 8px;
+}
+
+/*css for create post modal*/
+.modal {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal-box {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 700px;
+    padding: 20px;
+    border: 1px solid black;
+    background-color: white;
 }
 
 /*css for posts*/

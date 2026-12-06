@@ -9,6 +9,7 @@ export default function Feed({ currentUser }) {
   const [statusError, setStatusError] = useState("")
   const [updatingId, setUpdatingId] = useState(null)
   const [refreshKey, setRefreshKey] = useState(0)
+  const [showCreate, setShowCreate] = useState(false)
 
   useEffect(() => {
     let active = true
@@ -46,6 +47,7 @@ export default function Feed({ currentUser }) {
   }, [refreshKey])
 
   function handleCreated() {
+    setShowCreate(false)
     setError("")
     setLoading(true)
     setRefreshKey((key) => key + 1)
@@ -86,7 +88,25 @@ export default function Feed({ currentUser }) {
 
   return (
     <>
-      <CreatePost onCreated={handleCreated} />
+      <div className="feed-header">
+        <button type="button" onClick={() => setShowCreate(true)}>
+          Create Post
+        </button>
+      </div>
+
+      {showCreate && (
+        <div className="modal" onClick={() => setShowCreate(false)}>
+          <div
+            className="modal-box"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <CreatePost
+              onCreated={handleCreated}
+              onCancel={() => setShowCreate(false)}
+            />
+          </div>
+        </div>
+      )}
 
       {loading && <p>Loading posts...</p>}
       {error && <p>{error}</p>}

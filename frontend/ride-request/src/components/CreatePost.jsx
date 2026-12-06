@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-export default function CreatePost({ onCreated }) {
+export default function CreatePost({ onCreated, onCancel }) {
     const [startLocation, setStartLocation] = useState('');
     const [endLocation, setEndLocation] = useState('');
     const [body, setBody] = useState('');
@@ -82,9 +82,14 @@ export default function CreatePost({ onCreated }) {
                     setError('');
                 }} 
                 />
-                <button type="submit" disabled={submitting}>
-                    {submitting ? 'Creating...' : 'Create Post'}
-                </button>
+                <div className="create-post-actions">
+                    <button type="submit" disabled={submitting}>
+                        {submitting ? 'Creating...' : 'Create Post'}
+                    </button>
+                    <button type="button" onClick={onCancel}>
+                        Cancel
+                    </button>
+                </div>
             </form>
             {error && <p style={{ color: 'red' }}>{error}</p>}
         </>
