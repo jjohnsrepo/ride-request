@@ -132,6 +132,12 @@
     border: 1px solid black;
 }
 
+.post_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
 /*css for comments*/
 .comments {
     margin-top: 10px;

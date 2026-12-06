@@ -84,18 +84,13 @@ export default function Post({
 
   return (
     <div className="post">
-      <div>
+      <div className="post_header">
         <strong>
           {post.user?.username ?? `User ${post.userId}`}
           {isOwner && " (you)"}
         </strong>
         <span>{new Date(post.createdAt).toLocaleString()}</span>
-      </div>
-      <h2>
-        {post.start_location} to {post.end_location}
-      </h2>
-      <p>{post.body}</p>
-      <footer>
+        <div>
         <span>{post.status ? "Resolved" : "Open"}</span>
         {isOwner && (
           <button
@@ -106,6 +101,13 @@ export default function Post({
             {isUpdating ? "Saving..." : actionLabel}
           </button>
         )}
+        </div>
+      </div>
+      <h2>
+        {post.start_location} to {post.end_location}
+      </h2>
+      <p>{post.body}</p>
+      <footer>
         <button type="button" onClick={toggleComments}>
           {showComments
             ? "Hide comments"
