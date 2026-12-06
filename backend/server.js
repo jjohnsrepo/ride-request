@@ -82,7 +82,13 @@ app.get("/api/posts", async (req, res) => {
 });
 
 app.get("/api/posts/:id/comments", async (req, res) => {
-
+  res.json(
+    await Comment.findAll({
+      where: { postId: req.params.id },
+      include: [{ model: User, as: "user", attributes: ["id", "username"] }],
+      order: [["createdAt", "ASC"]],
+    }),
+  );
 });
 
 //Updating Status of Posts

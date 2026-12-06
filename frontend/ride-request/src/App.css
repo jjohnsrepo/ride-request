@@ -111,3 +111,42 @@
 .login-button:hover {
     background-color: royalblue;
 }
+
+/*css for create post*/
+.create-post {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 700px;
+    margin: 20px auto;
+}
+
+/*css for posts*/
+.post {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 700px;
+    margin: 20px auto;
+    padding: 15px;
+    border: 1px solid black;
+}
+
+/*css for comments*/
+.comments {
+    margin-top: 10px;
+    padding: 10px;
+    border: 1px solid black;
+}
+
+.comment {
+    margin: 0;
+    padding: 8px 0;
+    border-bottom: 1px solid black;
+}
+
+.comment-form {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}

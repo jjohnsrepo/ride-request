@@ -55,7 +55,7 @@ export default function CreatePost({ onCreated }) {
 
     return (
         <>
-            <form onSubmit={handleSubmit}>
+            <form className="create-post" onSubmit={handleSubmit}>
                 <input 
                 type="text" 
                 placeholder="Start Location" 
