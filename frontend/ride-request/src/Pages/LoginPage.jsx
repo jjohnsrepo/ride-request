@@ -1,6 +1,7 @@
 import { useState } from "react"
 import LoginForm from "../components/LoginForm"
 import "./loginPage.css"
+import logo from '../components/rideShareAppLogo.png';
 
 export default function LoginPage({ onLogin }) {
   const [error, setError] = useState("")
@@ -62,6 +63,9 @@ export default function LoginPage({ onLogin }) {
 
   return (
     <>
+      <div className={'loginLogo'}>
+        <img  className={'logo'} src={logo} alt="Ride Share App Logo" />
+      </div>
       <LoginForm
         onLogin={login}
         onCreateAccount={createAccount}

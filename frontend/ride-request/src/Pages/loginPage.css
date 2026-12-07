@@ -3,3 +3,13 @@
     justify-self:  center;
     font-family: Ebrima, serif;
 }
+
+.loginLogo {
+    position: fixed;
+    z-index: -1;
+}
+
+.logo {
+    width: 900px;
+    opacity: 5%;
+}
