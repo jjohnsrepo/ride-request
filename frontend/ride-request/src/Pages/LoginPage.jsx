@@ -61,7 +61,7 @@ export default function LoginPage({ onLogin }) {
 
   return (
     <>
-      <h1>Welcome to RideRequest</h1>
+      <h1>Welcome to </h1>
       <LoginForm
         onLogin={login}
         onCreateAccount={createAccount}
