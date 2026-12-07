@@ -34,7 +34,26 @@
     border: none;
     font-size: 17px;
     height: fit-content;
-    width: 150px;
+    width: 160px;
     border-radius: 5px;
+    font-family: Ebrima, serif;
+}
+
+.comments {
+    border-radius: 5px;
+}
+
+.font {
+    font-family:  Ebrima, serif;
+}
+
+.submitComment {
+    color: white;
+    background-color: maroon;
+    border: none;
+    font-size: 12px;
+    height: 25px;
+    width: 80px;
+    border-radius: 2px;
     font-family: Ebrima, serif;
 }

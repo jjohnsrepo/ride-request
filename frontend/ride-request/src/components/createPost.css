@@ -1,0 +1,48 @@
+.startLocal {
+    font-size: 27px;
+    font-family: Ebrima, serif;
+    height: 30px;
+    border-radius: 3px;
+}
+
+.endLocal {
+    font-size: 27px;
+    font-family: Ebrima, serif;
+    height: 30px;
+    border-radius: 3px;
+}
+
+.postBody {
+    height: 170px;
+    font-size: 22px;
+    font-family: Ebrima, serif;
+    border-radius: 3px;
+}
+
+.createSubmit {
+    color: white;
+    background-color: maroon;
+    border: none;
+    font-size: 17px;
+    height: 25px;
+    width: 110px;
+    border-radius: 4px;
+    font-family: Ebrima, serif;
+}
+
+.createCancel {
+    color: white;
+    background-color: maroon;
+    border: none;
+    font-size: 17px;
+    height: 25px;
+    width: 70px;
+    border-radius: 4px;
+    font-family: Ebrima, serif;
+}
+
+.errorCreate {
+    color: red;
+    justify-self:  center;
+    font-family: Ebrima, serif;
+}

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import './createPost.css'
 
 export default function CreatePost({ onCreated, onCancel }) {
     const [startLocation, setStartLocation] = useState('');
@@ -56,42 +57,45 @@ export default function CreatePost({ onCreated, onCancel }) {
     return (
         <>
             <form className="create-post" onSubmit={handleSubmit}>
-                <input 
-                type="text" 
-                placeholder="Start Location" 
-                value={startLocation} 
-                onChange={(e) => {
-                    setStartLocation(e.target.value);
-                    setError('');
-                }} 
+                <input
+                    className={'startLocal'}
+                    type="text"
+                    placeholder="Start Location"
+                    value={startLocation}
+                    onChange={(e) => {
+                        setStartLocation(e.target.value);
+                        setError('');
+                    }}
                 />
-                <input 
-                type="text" 
-                placeholder="End Location" 
-                value={endLocation} 
-                onChange={(e) => {
-                    setEndLocation(e.target.value);
-                    setError(''); 
-                }} 
+                <input
+                    className={'endLocal'}
+                    type="text"
+                    placeholder="End Location"
+                    value={endLocation}
+                    onChange={(e) => {
+                        setEndLocation(e.target.value);
+                        setError('');
+                    }}
                 />
-                <textarea 
-                placeholder="Body" 
-                value={body} 
-                onChange={(e) => {
-                    setBody(e.target.value);
-                    setError('');
-                }} 
+                <textarea
+                    className={'postBody'}
+                    placeholder="I need..."
+                    value={body}
+                    onChange={(e) => {
+                        setBody(e.target.value);
+                        setError('');
+                    }}
                 />
                 <div className="create-post-actions">
-                    <button type="submit" disabled={submitting}>
+                    <button className={'createSubmit'} type="submit" disabled={submitting}>
                         {submitting ? 'Creating...' : 'Create Post'}
                     </button>
-                    <button type="button" onClick={onCancel}>
+                    <button className={'createCancel'} type="button" onClick={onCancel}>
                         Cancel
                     </button>
                 </div>
             </form>
-            {error && <p style={{ color: 'red' }}>{error}</p>}
+            {error && <p className={'errorCreate'}>{error}</p>}
         </>
     );
 }

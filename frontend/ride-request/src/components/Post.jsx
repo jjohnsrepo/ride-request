@@ -124,15 +124,19 @@ export default function Post({
 
       {showComments && (
         <section className="comments">
-          {commentsLoading && <p>Loading comments...</p>}
+          {commentsLoading && <p className={'font'}>Loading comments...</p>}
           {commentsError && <p>{commentsError}</p>}
-          {comments?.length === 0 && <p>No comments yet.</p>}
+          {comments?.length === 0 && <p className={'font'}>No comments yet.</p>}
           {comments?.map((comment) => (
-            <p className="comment" key={comment.id}>
+            <p className="comment font" key={comment.id}>
               <strong>
                 {comment.user?.username ?? `User ${comment.userId}`}
               </strong>{" "}
-              <span>{new Date(comment.createdAt).toLocaleString()}</span>
+              <span>{new Date(post.createdAt).toLocaleString(undefined, {
+                dateStyle: "short",
+                timeStyle: "short",
+              })}
+              </span>
               <br />
               {comment.body}
             </p>
@@ -140,17 +144,19 @@ export default function Post({
 
           <form className="comment-form" onSubmit={addComment}>
             <input
-              type="text"
-              placeholder="Write a comment"
-              value={commentBody}
-              onChange={(event) => {
-                setCommentBody(event.target.value)
-                setCommentsError("")
-              }}
+                className={'font'}
+                type="text"
+                placeholder="Write a comment"
+                value={commentBody}
+                onChange={(event) => {
+                  setCommentBody(event.target.value)
+                  setCommentsError("")
+                }}
             />
             <button
-              type="submit"
-              disabled={postingComment || commentBody.trim() === ""}
+                className={'submitComment'}
+                type="submit"
+                disabled={postingComment || commentBody.trim() === ""}
             >
               {postingComment ? "Posting..." : "Comment"}
             </button>
