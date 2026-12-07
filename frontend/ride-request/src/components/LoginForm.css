@@ -1,0 +1,70 @@
+.mainPage {
+    zoom: 2;
+    width: 100%;
+    height: fit-content;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+.loginForm {
+    display: flex;
+    flex-direction: column;
+}
+
+.formDiv {
+    margin: 10px;
+}
+
+.usernameBox {
+    margin-left: 46.5px;
+    width: 300px;
+}
+
+.emailBox {
+    margin-left: 72px;
+    width: 300px;
+}
+
+
+.passwordBox {
+    margin-left: 50.5px;
+    width: 300px;
+}
+
+.loginForm {
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+}
+
+.error {
+    margin-bottom: 15px;
+    font-size: 30px;
+}
+
+.font {
+    font-family: Ebrima, serif;
+}
+
+.submitButton {
+    background-color: maroon;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    height: fit-content;
+    width: 60px;
+}
+
+.signUpButton {
+    background-color: maroon;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    height: fit-content;
+    width: 220px;
+    margin-top: 10px;
+}

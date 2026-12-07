@@ -1,5 +1,6 @@
 import { useState } from "react"
 import LoginForm from "../components/LoginForm"
+import "./loginPage.css"
 
 export default function LoginPage({ onLogin }) {
   const [error, setError] = useState("")
@@ -61,13 +62,12 @@ export default function LoginPage({ onLogin }) {
 
   return (
     <>
-      <h1>Welcome to </h1>
       <LoginForm
         onLogin={login}
         onCreateAccount={createAccount}
         isSubmitting={isSubmitting}
       />
-      {error && <p>{error}</p>}
+      {error && <p className={'error'}>{error}</p>}
 
     </>
   )

@@ -44,9 +44,9 @@ function App() {
   }
 
   return (
-    <>
+    <div className={'mainpage'}>
       {user ? <Home user={user} onLogout={logout} /> : <Login onLogin={login} />}
-    </>
+    </div>
   )
 }
 

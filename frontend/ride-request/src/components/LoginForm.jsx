@@ -1,4 +1,5 @@
 import { useState } from "react"
+import "./LoginForm.css"
 
 export default function LoginForm({ onLogin, onCreateAccount, isSubmitting }) {
   const [isSignup, setIsSignup] = useState(false)
@@ -17,48 +18,41 @@ export default function LoginForm({ onLogin, onCreateAccount, isSubmitting }) {
   }
 
   return (
-      <>
-    <form onSubmit={handleSubmit}>
-      <h2>{isSignup ? "Sign Up" : "Login"}</h2>
+      <div className={'mainPage'}>
+        <h1 className={'font'}>Welcome to RideRequest</h1>
 
-      {isSignup && (
-        <label>
-          Username
-          <input
-            type="text"
-            value={username}
-            onChange={(event) => setUsername(event.target.value)}
-          />
-        </label>
-      )}
+        <form className={'loginForm'} onSubmit={handleSubmit}>
 
-      <label>
-        Email
-        <input
-          type="email"
-          value={email}
-          onChange={(event) => setEmail(event.target.value)}
-        />
-      </label>
+          {isSignup && (
+              <div className="formDiv">
+                <label htmlFor={"username"} className={"formLabel font"}>Username: </label>
+                <input id={'username'} className={'usernameBox font'} value={username} placeholder="Username"
+                       onChange={(event) => setUsername(event.target.value)} />
+              </div>
+          )}
 
-      <label>
-        Password
-        <input
-          type="password"
-          value={password}
-          onChange={(event) => setPassword(event.target.value)}
-        />
-      </label>
+          <div className="formDiv font">
+            <label htmlFor={"email"} className={"formLabel font"}>Email: </label>
+            <input id={'email'} className={'emailBox font'} value={username} placeholder="example@dotcom"
+                   onChange={(event) => setEmail(event.target.value)} />
+          </div>
 
-      <button type="submit" disabled={isSubmitting}>
-        {isSignup ? "Sign Up" : "Login"}
-      </button>
 
-      <button type="button" onClick={() => setIsSignup(!isSignup)}>
-        {isSignup ? "Already have an account? Sign in" : "Don't have an account? Sign up"}
-      </button>
-    </form>
+          <div className="formDiv font">
+            <label htmlFor={"password"} className={"formLabel font"}>Password: </label>
+            <input id={'password'} className={'passwordBox font'} value={password}
+                   onChange={(event) => setPassword(event.target.value)} />
+          </div>
 
-      </>
+          <button className={'submitButton font'} type="submit" disabled={isSubmitting}>
+            {isSignup ? "Sign Up" : "Login"}
+          </button>
+
+          <button className={'signUpButton font'} type="button" onClick={() => setIsSignup(!isSignup)}>
+            {isSignup ? "Already have an account? Sign in" : "Don't have an account? Sign up"}
+          </button>
+
+        </form>
+      </div>
   )
 }
