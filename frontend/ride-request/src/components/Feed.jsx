@@ -10,6 +10,7 @@ export default function Feed({ currentUser }) {
   const [updatingId, setUpdatingId] = useState(null)
   const [refreshKey, setRefreshKey] = useState(0)
   const [showCreate, setShowCreate] = useState(false)
+  const [hasNewPosts, setHasNewPosts] = useState(false)
 
   useEffect(() => {
     let active = true
@@ -27,6 +28,7 @@ export default function Feed({ currentUser }) {
         if (!active) return
 
         setPosts(allPosts)
+        setHasNewPosts(false)
         setError("")
       } catch (err) {
         if (active) {
@@ -46,11 +48,37 @@ export default function Feed({ currentUser }) {
     }
   }, [refreshKey])
 
-  function handleCreated() {
-    setShowCreate(false)
+  //this checks for new posts every 10 seconds
+  useEffect(() => {
+    const interval = setInterval(async () => {
+      try {
+        const response = await fetch(
+          `${import.meta.env.VITE_API_URL}/api/posts`,
+          { credentials: "include" },
+        )
+        if (!response.ok) return
+
+        const allPosts = await response.json()
+        if (allPosts.length > posts.length) {
+          setHasNewPosts(true)
+        }
+      } catch {
+      }
+    }, 10000)
+
+    return () => clearInterval(interval)
+  }, [posts.length])
+
+  function refreshPosts() {
+    setHasNewPosts(false)
     setError("")
     setLoading(true)
     setRefreshKey((key) => key + 1)
+  }
+
+  function handleCreated() {
+    setShowCreate(false)
+    refreshPosts()
   }
 
   async function toggleStatus(post) {
@@ -93,6 +121,14 @@ export default function Feed({ currentUser }) {
           Create Post
         </button>
       </div>
+
+      {hasNewPosts && (
+        <div className="new-posts">
+          <button type="button" onClick={refreshPosts}>
+            New posts to display
+          </button>
+        </div>
+      )}
 
       {showCreate && (
         <div className="modal" onClick={() => setShowCreate(false)}>
