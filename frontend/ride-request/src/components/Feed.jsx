@@ -27,7 +27,6 @@ export default function Feed({ currentUser }) {
 
         const allPosts = await response.json()
         if (!active) return
-
         setPosts(allPosts)
         setHasNewPosts(false)
         setError("")

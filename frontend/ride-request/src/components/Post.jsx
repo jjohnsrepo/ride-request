@@ -15,7 +15,7 @@ export default function Post({
   const [postingComment, setPostingComment] = useState(false)
 
   const isOwner = post.userId === currentUser?.id
-  const actionLabel = post.status ? "Mark unresolved" : "Mark resolved"
+  const actionLabel = post.status ? "Mark open" : "Mark resolved"
 
   async function loadComments() {
     setCommentsLoading(true)
@@ -99,12 +99,13 @@ export default function Post({
         <span className={"statusTitle "}>{post.status ? "Resolved" : "Open"}</span>
         {isOwner && (
           <button
-            type="button"
-            onClick={() => onToggleStatus(post)}
-            disabled={isUpdating}
-          >
-            {isUpdating ? "Saving..." : actionLabel}
-          </button>
+              className={'resolveBtn'}
+              type="button"
+              onClick={() => onToggleStatus(post)}
+              disabled={isUpdating}
+            >
+              {isUpdating ? "Saving..." : actionLabel}
+            </button>
         )}
         </div>
       </div>
@@ -114,11 +115,7 @@ export default function Post({
       <p className={'postBlog'}>{post.body}</p>
       <footer>
         <button className={'toggleComs'} type="button" onClick={toggleComments}>
-          {showComments
-            ? "Hide comments"
-            : comments
-              ? `View comments (${comments.length})`
-              : "View comments"}
+          {showComments ? "Hide comments" : "View comments"}
         </button>
       </footer>
 
