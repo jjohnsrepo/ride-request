@@ -26,21 +26,21 @@ export default function LoginForm({ onLogin, onCreateAccount, isSubmitting }) {
           {isSignup && (
               <div className="formDiv">
                 <label htmlFor={"username"} className={"formLabel font"}>Username: </label>
-                <input id={'username'} className={'usernameBox font'} value={username} placeholder="Username"
+                <input type="username" id={'username'} className={'usernameBox font'} value={username} placeholder="Username"
                        onChange={(event) => setUsername(event.target.value)} />
               </div>
           )}
 
           <div className="formDiv font">
             <label htmlFor={"email"} className={"formLabel font"}>Email: </label>
-            <input id={'email'} className={'emailBox font'} value={username} placeholder="example@dotcom"
+            <input  type="email" id={'email'} className={'emailBox font'} value={email} placeholder="example@dotcom"
                    onChange={(event) => setEmail(event.target.value)} />
           </div>
 
 
           <div className="formDiv font">
             <label htmlFor={"password"} className={"formLabel font"}>Password: </label>
-            <input id={'password'} className={'passwordBox font'} value={password}
+            <input  type="password" id={'password'} className={'passwordBox font'} value={password}
                    onChange={(event) => setPassword(event.target.value)} />
           </div>
 

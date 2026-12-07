@@ -6,7 +6,8 @@ button{
     height: 1px;
     display: flex;
     align-items: center;
-    background-color: whitesmoke;
+    background: white;
+    border-bottom: 5px solid darkgray
 }
 
 .navLogo {
