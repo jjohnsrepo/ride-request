@@ -1,6 +1,7 @@
-import '../App.css';
+import './navBar.css';
 import avatar from './noUserImage.jpg';
 import logo from './rideShareAppLogo.png';
+
 
 const navLinks = [
     { label: "Home", href: "/" },
@@ -9,9 +10,7 @@ const navLinks = [
 export default function Navbar({ username = "Username", logoSrc = logo, avatarUrl = avatar, onLogout }) {
     return (
         <nav className="navbar">
-            <a href="/" className="navbar-logo">
-                <img src={logoSrc} alt="Logo"/>
-            </a>
+            <img className={'navLogo'} src={logoSrc} alt="Logo"/>
 
             <ul className="navbar-links">
                 {navLinks.map((link) => (
@@ -19,19 +18,18 @@ export default function Navbar({ username = "Username", logoSrc = logo, avatarUr
                         <a href={link.href}>{link.label}</a>
                     </li>
                 ))}
-                <li>
-                    <button type="button" onClick={onLogout}>
-                        Logout
-                    </button>
-                </li>
             </ul>
 
             <div className="navbar-user">
                 <span className="navbar-username">{username}</span>
                 <span className="navbar-avatar">
-          <img src={avatarUrl} alt=""/>
-        </span>
+                    <img src={avatarUrl} alt=""/>
+                </span>
             </div>
+
+            <button className={'navOut'} type="button" onClick={onLogout}>
+                Logout
+            </button>
         </nav>
     );
 }
