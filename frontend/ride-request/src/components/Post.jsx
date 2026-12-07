@@ -1,4 +1,5 @@
 import { useState } from "react"
+import './post.css'
 
 export default function Post({
   post,
@@ -85,13 +86,17 @@ export default function Post({
   return (
     <div className="post">
       <div className="post_header">
-        <strong>
-          {post.user?.username ?? `User ${post.userId}`}
-          {isOwner && " (you)"}
-        </strong>
-        <span>{new Date(post.createdAt).toLocaleString()}</span>
+          <strong className={'userTitle'}>
+            {post.user?.username ?? `User ${post.userId}`}
+            {isOwner && " (you)"}
+          </strong>
+          <span className={'dateString'}>{new Date(post.createdAt).toLocaleString(undefined, {
+            dateStyle: "short",
+            timeStyle: "short",
+          })}
+          </span>
         <div>
-        <span>{post.status ? "Resolved" : "Open"}</span>
+        <span className={"statusTitle "}>{post.status ? "Resolved" : "Open"}</span>
         {isOwner && (
           <button
             type="button"
@@ -103,12 +108,12 @@ export default function Post({
         )}
         </div>
       </div>
-      <h2>
+      <h2 className={'locateString'}>
         {post.start_location} to {post.end_location}
       </h2>
-      <p>{post.body}</p>
+      <p className={'postBlog'}>{post.body}</p>
       <footer>
-        <button type="button" onClick={toggleComments}>
+        <button className={'toggleComs'} type="button" onClick={toggleComments}>
           {showComments
             ? "Hide comments"
             : comments

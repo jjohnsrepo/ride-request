@@ -86,7 +86,7 @@ button{
 .logout-message {
     padding: 70px 30px;
     text-align: center;
-
+    font-family: Ebrima, serif;
 }
 
 .logout-message h1 {
@@ -106,14 +106,14 @@ button{
 .login-button {
     padding: 10px 20px;
     border-radius: 10px;
-    background-color: steelblue;
+    background-color: maroon;
     color: white;
     font-size: 20px;
     text-decoration: none;
 }
 
 .login-button:hover {
-    background-color: royalblue;
+    background-color: #500000;
 }
 
 /*css for create post*/

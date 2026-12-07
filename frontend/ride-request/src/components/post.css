@@ -1,0 +1,40 @@
+.userTitle {
+    font-size: 19px;
+    font-weight: normal;
+    font-family: Ebrima, serif;
+}
+
+.dateString {
+    font-size: 17px;
+    font-weight: normal;
+    font-family: Ebrima, serif;
+}
+
+.statusTitle {
+    font-size: 17px;
+    font-weight: normal;
+    font-family: Ebrima, sans-serif;
+}
+
+.locateString {
+    font-size: 27px;
+    font-weight: bold;
+    font-family: Ebrima, sans-serif;
+}
+
+.postBlog {
+    font-size: 16px;
+    font-weight: normal;
+    font-family: Ebrima, sans-serif;
+}
+
+.toggleComs {
+    color: white;
+    background-color: maroon;
+    border: none;
+    font-size: 17px;
+    height: fit-content;
+    width: 150px;
+    border-radius: 5px;
+    font-family: Ebrima, serif;
+}

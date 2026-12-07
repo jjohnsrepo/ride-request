@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import Post from "./Post"
 import CreatePost from "./CreatePost"
+import './feed.css'
 
 export default function Feed({ currentUser }) {
   const [posts, setPosts] = useState([])
@@ -117,8 +118,8 @@ export default function Feed({ currentUser }) {
   return (
     <>
       <div className="feed-header">
-        <button type="button" onClick={() => setShowCreate(true)}>
-          Create Post
+        <button className={'addPost'} type="button" onClick={() => setShowCreate(true)}>
+           + Create Post
         </button>
       </div>
 
